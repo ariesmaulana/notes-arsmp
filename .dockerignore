@@ -1,3 +1,8 @@
 .git
 .github
 .DS_Store
+blog
+*.exe
+*.test
+*.out
+README.md

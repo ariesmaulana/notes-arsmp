@@ -1,5 +1,5 @@
 # ---- Build Stage ----
-FROM golang:1.23-alpine AS builder
+FROM --platform=$BUILDPLATFORM golang:1.23-alpine AS builder
 
 WORKDIR /src
 
@@ -10,25 +10,24 @@ RUN go mod download
 # Copy source and embeddable files
 COPY . .
 
-# Build the binary (CGO disabled for static linking)
-RUN CGO_ENABLED=0 GOOS=linux go build \
+# Cross-compile static binary natively on builder platform
+ARG TARGETOS
+ARG TARGETARCH
+RUN CGO_ENABLED=0 GOOS=${TARGETOS:-linux} GOARCH=${TARGETARCH:-amd64} go build \
+    -trimpath \
     -ldflags="-s -w" \
     -o /app/server \
     .
 
 # ---- Final Stage ----
-FROM alpine:3.21
+FROM scratch
 
-RUN apk --no-cache add ca-certificates tzdata
+ENV GOMEMLIMIT=32MiB
 
-WORKDIR /app
+COPY --from=builder /app/server /app/server
 
-# Copy the binary from builder
-COPY --from=builder /app/server .
-
-# Expose the default port
+USER 65532:65532
 EXPOSE 8080
 
-# The app's entrypoint is `serve`; allow overriding via CMD/args
 ENTRYPOINT ["/app/server"]
 CMD ["serve"]

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" rel="stylesheet">
+  {{ if .HasCode }}<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" rel="stylesheet">{{ end }}
   <link rel="stylesheet" href="/static/style.css">
   <link rel="alternate" type="application/rss+xml" title="RSS Feed" href="/rss">
 </head>
@@ -17,7 +17,7 @@
   <div class="post-site-nav">
     <div class="nav-content">
       <div class="nav-title">
-        <h1 class="post-site-title"><a href="/">Arsmp</a></h1>
+        <h1 class="post-site-title"><a href="/">{{ .SiteTitle }}</a></h1>
         <p class="post-site-tagline">Personal notes and thoughts</p>
       </div>
       <div class="nav-search">
@@ -50,18 +50,14 @@
 
   {{ if not .IsPost }}
   <footer class="site-footer">
-    <small>© <span id="year"></span> Arsmp</small>
+    <small>© {{ .Year }} {{ .SiteTitle }}</small>
   </footer>
   {{ end }}
 
-  <script>
-    const yearEl = document.getElementById('year');
-    if (yearEl) {
-      yearEl.textContent = new Date().getFullYear();
-    }
-  </script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+  {{ if .HasCode }}
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+  {{ end }}
 </body>
 </html>
 {{ end }}

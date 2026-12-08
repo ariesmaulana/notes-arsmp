@@ -32,11 +32,7 @@
 {{ if and (not .Tag) (not .IsSearch) }}
 <nav class="pagination">
   {{ if .HasPrev }}
-    {{ if .IsFirst }}
-      <a class="page-link prev" href="/" rel="prev">← Previous</a>
-    {{ else }}
-      <a class="page-link prev" href="{{ .PrevURL }}" rel="prev">← Previous</a>
-    {{ end }}
+    <a class="page-link prev" href="{{ .PrevURL }}" rel="prev">← Previous</a>
   {{ end }}
 
   <span class="page-current">Page {{ .Page }}</span>
